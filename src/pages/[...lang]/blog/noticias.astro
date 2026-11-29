@@ -1,0 +1,48 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { getPosts } from '../../../lib/content';
+import { langPaths, t, type Lang } from '../../../lib/i18n';
+import { siteImages } from '../../../lib/assets';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const ui = t(lang);
+const posts = await getPosts();
+const PAGE = 12;
+---
+
+<Layout title={`${ui.latestNews} - ${ui.siteName}`} description={ui.homeDescription} lang={lang} path="/blog/noticias/">
+  <PageHeader title={ui.latestNews} bg={siteImages['blog.png']} />
+  <div class="limit-wrapper pt-[30px] pb-[60px]">
+    <div id="posts-grid" data-page={PAGE} class="grid grid-cols-1 gap-x-[30px] gap-y-[30px] min-[555px]:grid-cols-2 min-[848px]:grid-cols-3">
+      {posts.map((post) => <div data-post><PostCard post={post} lang={lang} width={555} ratio="wide" /></div>)}
+    </div>
+    <div id="load-more-wrap" class="mt-10 hidden text-center">
+      <button type="button" id="load-more" class="cursor-pointer border border-gold-light bg-transparent px-[30px] py-[10px] font-sans text-[12px] tracking-[1px] text-gold uppercase transition-colors hover:bg-gold-light hover:text-white">{ui.loadMore}</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const grid = document.getElementById('posts-grid');
+  const wrap = document.getElementById('load-more-wrap');
+  const btn = document.getElementById('load-more');
+  if (grid && wrap && btn) {
+    const page = Number(grid.dataset.page);
+    const items = [...grid.querySelectorAll<HTMLElement>('[data-post]')];
+    let shown = page;
+    const render = () => {
+      items.forEach((el, i) => el.classList.toggle('hidden', i >= shown));
+      wrap.classList.toggle('hidden', shown >= items.length);
+    };
+    btn.addEventListener('click', () => {
+      shown += page;
+      render();
+    });
+    render();
+  }
+</script>

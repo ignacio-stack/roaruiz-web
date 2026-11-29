@@ -1,0 +1,15 @@
+---
+import AuthorArchive from '../../../../components/AuthorArchive.astro';
+import { getPosts } from '../../../../lib/content';
+import { AUTHOR_PER_PAGE as PER_PAGE } from '../../../../lib/pagination';
+import { langPaths, type Lang } from '../../../../lib/i18n';
+
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const posts = await getPosts();
+---
+
+<AuthorArchive lang={lang} posts={posts.slice(0, PER_PAGE)} page={1} pages={Math.ceil(posts.length / PER_PAGE)} />

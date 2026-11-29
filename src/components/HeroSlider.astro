@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+
+// Imágenes del slider de portada: src/assets/site/slider-1.*, slider-2.*, ...
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/site/slider-*.{jpg,jpeg,png,webp}', { eager: true });
+const slides = Object.entries(found)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default);
+const alts = ['Ibiza', 'Abogados'];
+---
+
+{
+  slides.length > 0 && (
+    <section id="hero-slider" class="relative h-[400px] w-full overflow-hidden bg-[#2f2f2f] max-lg:h-[300px] max-sm:h-[220px]" aria-roledescription="carousel" aria-label="Roa Ruiz Abogados">
+      {slides.map((img, i) => (
+        <div data-slide class:list={['absolute inset-0 transition-opacity duration-700', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <Image src={img} alt={alts[i] ?? ''} widths={[640, 1024, 1600, 2200]} sizes="100vw" class="size-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        </div>
+      ))}
+      {slides.length > 1 && (
+        <>
+          <div class="absolute inset-x-0 top-0 h-[5px] bg-black/15"><div id="hero-progress" class="h-full w-0 bg-black/30"></div></div>
+          <button type="button" data-dir="-1" aria-label="Anterior" class="absolute top-1/2 left-[30px] hidden size-10 -translate-y-1/2 cursor-pointer bg-black/50 text-xl leading-10 text-white opacity-0 transition-opacity hover:bg-black md:block [#hero-slider:hover_&]:opacity-100">‹</button>
+          <button type="button" data-dir="1" aria-label="Siguiente" class="absolute top-1/2 right-[30px] hidden size-10 -translate-y-1/2 cursor-pointer bg-black/50 text-xl leading-10 text-white opacity-0 transition-opacity hover:bg-black md:block [#hero-slider:hover_&]:opacity-100">›</button>
+          <div class="absolute inset-x-0 bottom-[30px] hidden justify-center gap-[10px] md:flex">
+            {slides.map((_, i) => (
+              <button type="button" data-dot={i} aria-label={`Slide ${i + 1}`} class="size-[10px] cursor-pointer rounded-full border-2 border-white/60 bg-transparent" />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
+<script>
+  const root = document.getElementById('hero-slider');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const bar = document.getElementById('hero-progress');
+    const DELAY = 9000;
+    let current = 0;
+    let timer: number | undefined;
+    let start = 0;
+    let raf = 0;
+
+    const show = (n: number) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === current);
+        s.classList.toggle('opacity-0', i !== current);
+        s.classList.toggle('pointer-events-none', i !== current);
+        s.setAttribute('aria-hidden', String(i !== current));
+      });
+      dots.forEach((d, i) => d.classList.toggle('bg-white', i === current));
+    };
+    const tick = (now: number) => {
+      if (bar) bar.style.width = `${Math.min(100, ((now - start) / DELAY) * 100)}%`;
+      raf = requestAnimationFrame(tick);
+    };
+    const play = () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      start = performance.now();
+      raf = requestAnimationFrame(tick);
+      timer = window.setTimeout(() => {
+        show(current + 1);
+        play();
+      }, DELAY);
+    };
+    root.querySelectorAll<HTMLElement>('[data-dir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        show(current + Number(b.dataset.dir));
+        play();
+      }),
+    );
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        show(Number(d.dataset.dot));
+        play();
+      }),
+    );
+    show(0);
+    play();
+  }
+</script>

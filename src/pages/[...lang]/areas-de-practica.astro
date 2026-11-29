@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { langPaths, t, type Lang } from '../../lib/i18n';
+import site from '../../data/site.json';
+import { siteImages } from '../../lib/assets';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const ui = t(lang);
+const data = site[lang];
+---
+
+<Layout title={ui.areasTitle} description={ui.homeDescription} lang={lang} path="/areas-de-practica/">
+  <PageHeader title={data.areasTitle} bg={siteImages['20160530_112034.jpg']} />
+  <div class="limit-wrapper pt-[30px] pb-[60px]">
+    <div class="grid gap-x-[30px] gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        data.areas.map((a) => (
+          <section>
+            <div class="border-b border-line pb-[14px]">
+              {siteImages[a.icon] && <Image src={siteImages[a.icon]} alt={a.title} class="h-[54px] w-auto" />}
+            </div>
+            <h4 class="m-0 pt-[14px] pb-[10px] text-center font-sans text-[15px] leading-[22px] font-normal text-ink">{a.title}</h4>
+            <div class="the-content">
+              {a.lines.length > 1 ? (
+                <p class="!mt-0">
+                  {a.lines.map((l) => (
+                    <>– {l}<br /></>
+                  ))}
+                </p>
+              ) : (
+                <p class="!mt-0">{a.lines[0]}</p>
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

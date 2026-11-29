@@ -1,0 +1,53 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  bg?: ImageMetadata;
+  /** Enlaces anterior / todas / siguiente (entradas) */
+  siblings?: { prev?: string; all: string; next?: string; labels: { prev: string; all: string; next: string } };
+  /** Tamaño del título; las entradas largas usan una fuente algo menor en móvil. */
+  titleClass?: string;
+}
+const { title, bg, siblings, titleClass = '' } = Astro.props;
+const optimized = bg ? await getImage({ src: bg, width: 1920, format: 'webp', quality: 75 }) : undefined;
+---
+
+<div
+  class:list={['pb-px', bg ? 'bg-[#656565] bg-cover bg-top bg-no-repeat bg-fixed max-lg:bg-scroll' : 'bg-white']}
+  style={optimized ? `background-image:url('${optimized.src}')` : undefined}
+>
+  <div class="limit-wrapper">
+    <header class="text-center">
+      <h1 class:list={['m-0 inline-block px-0 pt-[90px] font-sans text-[36px] leading-[44px] font-normal max-lg:pt-[60px] max-lg:text-[28px] max-lg:leading-[36px]', siblings ? 'pb-[10px]' : 'pb-[40px]', bg ? 'text-white' : 'text-[#4d4d4d]', titleClass]}>
+        {title}
+      </h1>
+      {
+        siblings && (
+          <nav class="mx-auto mb-5 table" aria-label="Navegación entre entradas">
+            <span class="table-cell px-[5px] py-[10px] align-middle">
+              {siblings.prev && (
+                <a href={siblings.prev} rel="prev" title={siblings.labels.prev} class="text-[25px] text-[#e0e0e0] hover:text-gold-light">
+                  <Icon name="prev" class="p-[5px]" />
+                </a>
+              )}
+            </span>
+            <span class="table-cell px-[5px] py-[10px] align-middle">
+              <a href={siblings.all} title={siblings.labels.all} class="text-[18px] text-heading hover:text-gold-light">
+                <Icon name="all" class="p-[5px]" />
+              </a>
+            </span>
+            <span class="table-cell px-[5px] py-[10px] align-middle">
+              {siblings.next && (
+                <a href={siblings.next} rel="next" title={siblings.labels.next} class="text-[25px] text-[#e0e0e0] hover:text-gold-light">
+                  <Icon name="next" class="p-[5px]" />
+                </a>
+              )}
+            </span>
+          </nav>
+        )
+      }
+    </header>
+  </div>
+</div>

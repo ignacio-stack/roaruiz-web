@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import PostRow from './PostRow.astro';
+import type { Post } from '../lib/content';
+import { localePath, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  page: number;
+  pages: number;
+}
+const { lang, posts, page, pages } = Astro.props;
+const ui = t(lang);
+const href = (n: number) => localePath(lang, n === 1 ? '/author/roaruiz/' : `/author/roaruiz/page/${n}/`);
+const path = page === 1 ? '/author/roaruiz/' : `/author/roaruiz/page/${page}/`;
+---
+
+<Layout title={`Roaruiz - ${ui.siteName}`} lang={lang} path={path}>
+  <PageHeader title="Roaruiz" />
+  <div class="limit-wrapper pt-[30px] pb-[60px]">
+    {posts.map((post) => <PostRow post={post} lang={lang} />)}
+    {
+      pages > 1 && (
+        <nav class="mt-10 flex items-center justify-center gap-3 text-[13px]" aria-label="Paginación">
+          {page > 1 && <a href={href(page - 1)} rel="prev">‹ {ui.prev}</a>}
+          {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+            n === page ? <span aria-current="page" class="px-2 font-bold text-ink">{n}</span> : <a href={href(n)} class="px-2">{n}</a>,
+          )}
+          {page < pages && <a href={href(page + 1)} rel="next">{ui.next} ›</a>}
+        </nav>
+      )
+    }
+  </div>
+</Layout>

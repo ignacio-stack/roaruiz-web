@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { categoryName, postImage, type Post } from '../lib/content';
+import { localePath, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+}
+const { post, lang } = Astro.props;
+const img = postImage(post.data.image);
+const href = localePath(lang, `/${post.id}/`);
+---
+
+<article class="grid gap-[29px] border-b border-line py-[34px] first:pt-0 last:border-b-0 md:grid-cols-[280px_1fr]">
+  <a href={href} title={post.data.title} class="block self-start overflow-hidden" style="aspect-ratio:480/369">
+    {img ? <Image src={img} alt={post.data.imageAlt} width={480} height={369} widths={[280, 480, 960]} sizes="(min-width: 768px) 280px, 100vw" class="size-full object-cover" loading="lazy" /> : <ImagePlaceholder />}
+  </a>
+  <div>
+    <h3 class="m-0 mt-[6px] font-serif text-[15px] leading-[21px] font-bold">
+      <a href={href} class="text-gold hover:text-gold-light">{post.data.title}</a>
+    </h3>
+    <div class="the-content">
+      {post.data.excerpt && <p class="!mt-[10px]">{post.data.excerpt}</p>}
+    </div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-serif text-[10px] leading-4 text-meta uppercase italic">
+      <span class="flex items-center gap-[6px]"><Icon name="author" class="text-[12px]" /><a href={localePath(lang, '/author/roaruiz/')}>Roaruiz</a></span>
+      <span class="flex items-center gap-[6px]">
+        <Icon name="category" class="text-[12px]" />
+        <span>
+          {post.data.categories.map((c, i) => (
+            <>{i > 0 && ', '}<a href={localePath(lang, `/category/${c}/`)}>{categoryName(c, lang)}</a></>
+          ))}
+        </span>
+      </span>
+    </div>
+  </div>
+</article>

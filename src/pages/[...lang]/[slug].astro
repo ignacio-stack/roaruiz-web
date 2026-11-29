@@ -1,0 +1,93 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { categoryName, getPosts, postImage, tagName } from '../../lib/content';
+import { langs, defaultLang, localePath, t, type Lang } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // más recientes primero
+  return langs.flatMap((lang) =>
+    posts.map((post, i) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, slug: post.id },
+      props: { lang, post, newer: posts[i - 1], older: posts[i + 1] },
+    })),
+  );
+}
+
+const { lang, post, newer, older } = Astro.props;
+const ui = t(lang as Lang);
+const { Content } = await render(post);
+const img = postImage(post.data.image);
+const path = `/${post.id}/`;
+const url = new URL(localePath(lang, path), Astro.site).href;
+const siblingHref = (p?: typeof post) => (p ? localePath(lang, `/${p.id}/`) : undefined);
+const description = post.data.description || post.data.excerpt;
+const share = encodeURIComponent(url);
+const shareImg = img ? await getImage({ src: img, width: 1200 }) : undefined;
+const shareImage = shareImg ? new URL(shareImg.src, Astro.site).href : '';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Roa Ruiz Abogados' },
+  publisher: { '@type': 'Organization', name: 'Roa Ruiz Abogados Ibiza' },
+  mainEntityOfPage: url,
+};
+---
+
+<Layout title={`${post.data.title} - ${ui.siteName}`} description={description} lang={lang} path={path} type="article" published={post.data.date} image={shareImage || undefined}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
+  <PageHeader
+    title={post.data.title}
+    siblings={{ prev: siblingHref(older), next: siblingHref(newer), all: localePath(lang, '/blog/noticias/'), labels: { prev: ui.prev, next: ui.next, all: ui.allPosts } }}
+  />
+  <article class="limit-wrapper pt-[30px] pb-[60px]">
+    <div class="mb-5 flex items-center justify-between">
+      <span class="flex items-center gap-[6px] text-[13px]"><a href={localePath(lang, '/author/roaruiz/')} title={ui.author} rel="author">Roaruiz</a></span>
+    </div>
+
+    {img && <Image src={img} alt={post.data.imageAlt} widths={[640, 960, 1140]} sizes="(min-width: 1180px) 1140px, 100vw" class="aspect-[3/2] w-full object-cover" loading="eager" />}
+
+    <div class="the-content mt-[13px]">
+      <Content />
+    </div>
+
+    <div class="mt-5 space-y-2 text-[13px]">
+      <div class="flex items-center gap-2">
+        <Icon name="category" class="text-[16px] text-gold-light" /><span class="sr-only">{ui.category}</span>
+        <span>
+          {post.data.categories.map((c, i) => (
+            <>{i > 0 && ', '}<a href={localePath(lang, `/category/${c}/`)} rel="category tag">{categoryName(c, lang)}</a></>
+          ))}
+        </span>
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <div class="flex items-center gap-2">
+            <Icon name="tags" class="text-[16px] text-gold-light" /><span class="sr-only">Tags</span>
+            <span>
+              {post.data.tags.map((tg, i) => (
+                <>{i > 0 && ', '}<a href={localePath(lang, `/tag/${tg}/`)} rel="tag">{tagName(tg, lang)}</a></>
+              ))}
+            </span>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="mt-5">
+      <div class="sep-sm"></div>
+      <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 p-0 pt-3 text-[12px]">
+        <li><a href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} target="_blank" rel="noopener" title="Facebook" class="flex items-center gap-[6px]"><Icon name="facebook" class="text-[16px]" /><span>{ui.share}</span></a></li>
+        <li><a href={`https://twitter.com/intent/tweet?text=${share}`} target="_blank" rel="noopener" title="Twitter" class="flex items-center gap-[6px]"><Icon name="twitter" class="text-[16px]" /><span>{ui.tweet}</span></a></li>
+        <li><a href={`https://pinterest.com/pin/create/button/?url=${share}${shareImage ? `&media=${encodeURIComponent(shareImage)}` : ''}`} target="_blank" rel="noopener" title="Pinterest" class="flex items-center gap-[6px]"><Icon name="pinterest" class="text-[16px]" /><span>{ui.pinIt}</span></a></li>
+      </ul>
+    </div>
+  </article>
+</Layout>

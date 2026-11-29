@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import HeroSlider from '../../components/HeroSlider.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/content';
+import { langPaths, localePath, t, type Lang } from '../../lib/i18n';
+import site from '../../data/site.json';
+import { areaIcons } from '../../lib/assets';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const ui = t(lang);
+const data = site[lang];
+const latest = (await getPosts()).slice(0, 4);
+---
+
+<Layout title={ui.homeTitle} description={ui.homeDescription} lang={lang} path="/">
+  <HeroSlider />
+
+  <div class="limit-wrapper py-10">
+    <h2 class="section-title">{data.homeHeadings[0]}</h2>
+    <div class="sep"></div>
+    <div class="grid grid-cols-1 gap-x-[30px] gap-y-6 pb-3 sm:grid-cols-3">
+      {
+        data.homeAreas.map((a) => (
+          <a href={localePath(lang, '/areas-de-practica/')} title={a.title} class="group block text-center">
+            <div class="border-b border-line pb-[25px] text-left">
+              {areaIcons[a.icon] && <Image src={areaIcons[a.icon]} alt={a.title} class="inline-block h-[54px] w-auto" />}
+            </div>
+            <h4 class="m-0 px-2 pt-[18px] pb-[10px] font-sans text-[15px] leading-[22px] font-normal text-ink group-hover:text-gold">{a.title}</h4>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="section-title mt-14">{data.homeHeadings[1]}</h2>
+    <div class="sep"></div>
+    <div class="px-[30px] max-sm:px-0">
+      {data.firma.map((p) => <p class="my-[13px]">{p}</p>)}
+    </div>
+
+    <h2 class="section-title mt-14">{data.homeHeadings[2]}</h2>
+    <div class="sep"></div>
+    <div class="grid grid-cols-1 gap-x-[30px] gap-y-[30px] min-[555px]:grid-cols-2 min-[848px]:grid-cols-3 min-[1140px]:grid-cols-4">
+      {latest.map((post) => <PostCard post={post} lang={lang} />)}
+    </div>
+  </div>
+</Layout>

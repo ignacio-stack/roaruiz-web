@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/logo-white.png';
+import { localePath, t, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<footer class="bg-footer text-[12px] leading-5 text-[#d8d8d8]">
+  <div class="mx-auto grid w-full max-w-[1260px] items-center px-5 gap-4 py-5 text-center md:grid-cols-3 md:py-0 md:text-left">
+    <p class="m-0 md:py-[30px]">
+      © 2016 <a href={localePath(lang, '/')} class="text-gold-light hover:text-white">Roa Ruiz Abogados</a>. {ui.editedBy}{' '}
+      <a href="https://eivissapp.com/" target="_blank" rel="noopener" class="text-gold-light hover:text-white">eivissApp</a><br />
+      <a href={localePath(lang, '/aviso-legal/')} class="text-gold-light hover:text-white">{ui.legal}</a>
+    </p>
+    <a href={localePath(lang, '/')} class="mx-auto block py-5">
+      <Image src={logo} alt="Roa Ruiz Abogados" height={80} class="h-20 w-auto" />
+    </a>
+    <div class="flex items-center justify-center gap-3 text-base md:justify-end">
+      <a href="https://www.facebook.com/roaruizabogados" target="_blank" rel="noopener" aria-label="Facebook" class="text-gold-light hover:text-white"><Icon name="facebook" /></a>
+      <a href="https://www.linkedin.com/company/roa-ruiz-abogados" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-gold-light hover:text-white"><Icon name="linkedin" /></a>
+      <button type="button" data-search-open aria-label={ui.searchLabel} class="cursor-pointer text-gold-light hover:text-white"><Icon name="search" /></button>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="scroll-to-top" aria-label="Top" class="fixed right-0 bottom-[69px] z-[-1] block size-[33px] cursor-pointer rounded-tl-[1px] bg-gold-light text-[20px] leading-[33px] text-white opacity-0 transition-opacity max-lg:bottom-[50px]">
+  <Icon name="top" />
+</button>
+
+<script>
+  const btn = document.getElementById('scroll-to-top');
+  const update = () => {
+    const visible = window.scrollY > 300;
+    btn?.classList.toggle('opacity-100', visible);
+    btn?.classList.toggle('opacity-0', !visible);
+    btn?.classList.toggle('z-[200]', visible);
+    btn?.classList.toggle('z-[-1]', !visible);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  update();
+</script>

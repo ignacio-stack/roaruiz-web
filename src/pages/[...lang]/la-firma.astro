@@ -1,0 +1,25 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { langPaths, t, type Lang } from '../../lib/i18n';
+import { siteImages } from '../../lib/assets';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang } = Astro.props as { lang: Lang };
+const ui = t(lang);
+const entry = (await getEntry('pages', `${lang}/la-firma`))!;
+const { Content } = await render(entry);
+const bg = entry.data.headerImage ? siteImages[entry.data.headerImage] : undefined;
+---
+
+<Layout title={ui.firmTitle} description={ui.homeDescription} lang={lang} path="/la-firma/">
+  <PageHeader title={entry.data.title} bg={bg} />
+  <div class="limit-wrapper pt-[30px] pb-[60px]">
+    <div class="the-content">
+      <Content />
+    </div>
+  </div>
+</Layout>

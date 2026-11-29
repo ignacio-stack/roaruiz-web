@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from './PageHeader.astro';
+import { localePath, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<Layout title={`${ui.notFoundTitle} - ${ui.siteName}`} lang={lang} path="/404/" switchPath="/" noindex alternates={false}>
+  <PageHeader title={ui.notFoundTitle} />
+  <div class="limit-wrapper pb-[80px] text-center">
+    <p>{ui.notFoundText}</p>
+    <p><a href={localePath(lang, '/')}>{ui.backHome}</a></p>
+  </div>
+</Layout>

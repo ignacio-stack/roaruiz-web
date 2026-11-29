@@ -1,0 +1,416 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# --- Feeds de WordPress ---
+[[redirects]]
+  from = "/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/feed"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/comments/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/feed/"
+  to = "/feed.xml"
+  status = 200
+
+# --- Feeds por categoría/etiqueta/autor/comentarios (todos al feed general) ---
+[[redirects]]
+  from = "/category/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/tag/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/author/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/category/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/tag/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/author/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/comments/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/en/:slug/feed/"
+  to = "/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/wp-json/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/en/wp-json/*"
+  to = "/404.html"
+  status = 404
+
+# --- Permalinks antiguos de WordPress (/AAAA/MM/slug/) -> /slug/ ---
+[[redirects]]
+  from = "/2016/05/breve-nota-sobre-el-despido-individual/"
+  to = "/breve-nota-sobre-el-despido-individual/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/05/breve-nota-sobre-el-despido-individual/"
+  to = "/en/breve-nota-sobre-el-despido-individual/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/05/notificacion-al-inquilino-del-piso-de-la-voluntad-del-propietario-de-no-renovar-el-contrato-de-alquiler-de-vivienda/"
+  to = "/notificacion-al-inquilino-del-piso-de-la-voluntad-del-propietario-de-no-renovar-el-contrato-de-alquiler-de-vivienda/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/05/notificacion-al-inquilino-del-piso-de-la-voluntad-del-propietario-de-no-renovar-el-contrato-de-alquiler-de-vivienda/"
+  to = "/en/notificacion-al-inquilino-del-piso-de-la-voluntad-del-propietario-de-no-renovar-el-contrato-de-alquiler-de-vivienda/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/06/breve-nota-sobre-la-indemnizacion-por-despido/"
+  to = "/breve-nota-sobre-la-indemnizacion-por-despido/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/06/breve-nota-sobre-la-indemnizacion-por-despido/"
+  to = "/en/breve-nota-sobre-la-indemnizacion-por-despido/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/06/requisitos-de-la-carta-de-despido-cuando-las-formas-si-importan/"
+  to = "/requisitos-de-la-carta-de-despido-cuando-las-formas-si-importan/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/06/requisitos-de-la-carta-de-despido-cuando-las-formas-si-importan/"
+  to = "/en/requisitos-de-la-carta-de-despido-cuando-las-formas-si-importan/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/06/sector-de-hosteleria-en-baleares-la-jornada-laboral/"
+  to = "/sector-de-hosteleria-en-baleares-la-jornada-laboral/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/06/sector-de-hosteleria-en-baleares-la-jornada-laboral/"
+  to = "/en/sector-de-hosteleria-en-baleares-la-jornada-laboral/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/11/alquiler-de-vivienda-alquiler-de-temporada-alquiler-de-habitaciones-alquiler-turistico-menudo-lio/"
+  to = "/alquiler-de-vivienda-alquiler-de-temporada-alquiler-de-habitaciones-alquiler-turistico-menudo-lio/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/11/alquiler-de-vivienda-alquiler-de-temporada-alquiler-de-habitaciones-alquiler-turistico-menudo-lio/"
+  to = "/en/alquiler-de-vivienda-alquiler-de-temporada-alquiler-de-habitaciones-alquiler-turistico-menudo-lio/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/11/breve-nota-sobre-la-duracion-del-alquiler-de-vivienda/"
+  to = "/breve-nota-sobre-la-duracion-del-alquiler-de-vivienda/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/11/breve-nota-sobre-la-duracion-del-alquiler-de-vivienda/"
+  to = "/en/breve-nota-sobre-la-duracion-del-alquiler-de-vivienda/"
+  status = 301
+
+[[redirects]]
+  from = "/2016/11/reparaciones-de-la-vivienda-quien-paga-que/"
+  to = "/reparaciones-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/11/reparaciones-de-la-vivienda-quien-paga-que/"
+  to = "/en/reparaciones-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/2017/01/clausulas-suelo/"
+  to = "/clausulas-suelo/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2017/01/clausulas-suelo/"
+  to = "/en/clausulas-suelo/"
+  status = 301
+
+[[redirects]]
+  from = "/2017/01/fases-de-la-sucesion-mortis-causa/"
+  to = "/fases-de-la-sucesion-mortis-causa/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2017/01/fases-de-la-sucesion-mortis-causa/"
+  to = "/en/fases-de-la-sucesion-mortis-causa/"
+  status = 301
+
+[[redirects]]
+  from = "/2017/07/gastos-de-la-vivienda/"
+  to = "/gastos-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2017/07/gastos-de-la-vivienda/"
+  to = "/en/gastos-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/2018/02/hipoteca-multidivisa/"
+  to = "/tienes-una-hipoteca-multidivisa-estas-de-suerte/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2018/02/hipoteca-multidivisa/"
+  to = "/en/tienes-una-hipoteca-multidivisa-estas-de-suerte/"
+  status = 301
+
+# --- Entradas cuyo slug cambió ---
+[[redirects]]
+  from = "/gastos-de-la-vivienda/"
+  to = "/gastos-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/en/gastos-de-la-vivienda/"
+  to = "/en/gastos-de-la-vivienda-quien-paga-que/"
+  status = 301
+
+[[redirects]]
+  from = "/hipoteca-multidivisa/"
+  to = "/tienes-una-hipoteca-multidivisa-estas-de-suerte/"
+  status = 301
+
+[[redirects]]
+  from = "/en/hipoteca-multidivisa/"
+  to = "/en/tienes-una-hipoteca-multidivisa-estas-de-suerte/"
+  status = 301
+
+[[redirects]]
+  from = "/la-importancia-del-contrato-de-alquiler-cuatro-consejos-para-que-no-te-tomen-el-pelo/"
+  to = "/la-importancia-del-contrato-de-alquiler-cuatro-consejos-para-que-no-te-tomen-el-pelo-2/"
+  status = 301
+
+[[redirects]]
+  from = "/en/la-importancia-del-contrato-de-alquiler-cuatro-consejos-para-que-no-te-tomen-el-pelo/"
+  to = "/en/la-importancia-del-contrato-de-alquiler-cuatro-consejos-para-que-no-te-tomen-el-pelo-2/"
+  status = 301
+
+# --- Archivos por fecha y páginas sin equivalente ---
+[[redirects]]
+  from = "/2016/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2016/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2017/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2017/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2018/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2018/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2019/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2019/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2020/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2020/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2021/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2021/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2022/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2022/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/2023/*"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/2023/*"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/profesionales/david-roa-ruiz/"
+  to = "/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/en/profesionales/david-roa-ruiz/"
+  to = "/en/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/profesionales/ignacio-roa-nonide/"
+  to = "/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/en/profesionales/ignacio-roa-nonide/"
+  to = "/en/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/profesionales/ignacio-roa-ruiz/"
+  to = "/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/en/profesionales/ignacio-roa-ruiz/"
+  to = "/en/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/profesionales/sonia-ruiz-hombrebueno/"
+  to = "/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/en/profesionales/sonia-ruiz-hombrebueno/"
+  to = "/en/profesionales/"
+  status = 301
+
+[[redirects]]
+  from = "/category/ibiza/"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/category/uncategorized/"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/category/ibiza/"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/"
+  to = "/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/en/blog/"
+  to = "/en/blog/noticias/"
+  status = 301
+
+[[redirects]]
+  from = "/noticias/"
+  to = "/blog/noticias/"
+  status = 301
+
+# --- 404 en inglés para rutas bajo /en/ ---
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/"
+  status = 404
+
+# --- Cabeceras ---
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/wp-content/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"

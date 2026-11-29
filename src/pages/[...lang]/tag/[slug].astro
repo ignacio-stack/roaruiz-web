@@ -1,0 +1,28 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import PostRow from '../../../components/PostRow.astro';
+import { allTagSlugs, getPosts, tagName } from '../../../lib/content';
+import { langs, defaultLang, t, type Lang } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return langs.flatMap((lang) =>
+    allTagSlugs
+      .map((slug) => ({ slug, posts: posts.filter((p) => p.data.tags.includes(slug)) }))
+      .filter((c) => c.posts.length > 0)
+      .map((c) => ({ params: { lang: lang === defaultLang ? undefined : lang, slug: c.slug }, props: { lang, posts: c.posts } })),
+  );
+}
+const { slug } = Astro.params;
+const { lang, posts } = Astro.props as { lang: Lang; posts: Awaited<ReturnType<typeof getPosts>> };
+const ui = t(lang);
+const name = tagName(slug!, lang);
+---
+
+<Layout title={`${name} ${lang === 'es' ? 'archivos' : 'archives'} - ${ui.siteName}`} lang={lang} path={`/tag/${slug}/`}>
+  <PageHeader title={`${ui.tag}: ${name}`} />
+  <div class="limit-wrapper pt-[30px] pb-[60px]">
+    {posts.map((post) => <PostRow post={post} lang={lang} />)}
+  </div>
+</Layout>

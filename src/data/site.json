@@ -1,0 +1,282 @@
+{
+ "es": {
+ "areas": [
+ {
+ "title": "Derecho Inmobiliario y Urbanismo",
+ "icon": "Derecho-Inmobiliario-e1522044152581.png",
+ "lines": [
+ "Compraventas de inmuebles y sociedades inmobiliarias.",
+ "Arrendamientos urbanos y rústicos.",
+ "Propiedad horizontal.",
+ "Gestión y disciplina urbanística.",
+ "Licencias."
+ ]
+ },
+ {
+ "title": "Derecho Civil",
+ "icon": "derechocivil-web2.png",
+ "lines": [
+ "Testamentos y herencias.",
+ "Reclamación de deudas.",
+ "Obligaciones y contratos.",
+ "Derecho Foral Balear."
+ ]
+ },
+ {
+ "title": "Derecho Laboral",
+ "icon": "Derecho-Laboral.png",
+ "lines": [
+ "Reclamaciones por despido.",
+ "Reclamaciones de cantidad.",
+ "Redacción de cartas de despido, sanciones, etc.",
+ "Impugnación de resoluciones de la seguridad social, inspección de trabajo, etc."
+ ]
+ },
+ {
+ "title": "Derecho Mercantil",
+ "icon": "icon-2.png",
+ "lines": [
+ "Constitución de sociedades mercantiles.",
+ "Compraventa de acciones y participaciones.",
+ "Convocatoria y asistencia a Juntas de Socios."
+ ]
+ },
+ {
+ "title": "Derecho Bancario",
+ "icon": "Derecho-Bancario-e1522044232342.png",
+ "lines": [
+ "Cláusula suelo.",
+ "IRPH.",
+ "Multidivisas.",
+ "Gastos de formalización de hipoteca."
+ ]
+ },
+ {
+ "title": "Mediación Civil y Mercantil",
+ "icon": "icon-4.png",
+ "lines": [
+ "Vía alternativa de resolución de conflictos donde, con la intervención de un profesional neutral e imparcial que facilita el diálogo entre las partes, estas adoptan sus propios acuerdos permitiendo el mantenimiento posterior de las relaciones y el control final sobre su conflicto."
+ ]
+ }
+ ],
+ "areasTitle": "Áreas de práctica",
+ "team": [
+ {
+ "name": "Ignacio Roa Nonide",
+ "role": "Socio Director. Abogado",
+ "bio": [
+ "Licenciado en Derecho por la Universidad Complutense de Madrid. Completa su formación con experiencia profesional como asesor jurídico de la PIMEEF y director jurídico de la Empresa Minera “Hullera Vasco-Leonesa”.",
+ "Funda Roa Ruiz Abogados en Ibiza, en 1983.",
+ "Desarrolla su práctica profesional en el ámbito del asesoramiento en Derecho Civil, Derecho Inmobiliario, Derecho Mercantil y Derecho Laboral.",
+ "Idiomas: castellano y catalán."
+ ]
+ },
+ {
+ "name": "Ignacio Roa Ruiz",
+ "role": "Abogado",
+ "bio": [
+ "Licenciado en Derecho por la Universidad San Pablo CEU de Madrid. Completa su formación con Título Propio en Derecho Jurídico Comunitario y Diploma de Altos Estudios Europeos de la Universidad Sorbona de París. Máster en Derecho Inmobiliario por el Instituto Superior de Derecho y Empresa (ISDE).",
+ "Se incorpora a Roa Ruiz Abogados tras una experiencia en los bufetes madrileños Dutilh Abogados y en Arinsa.",
+ "Miembro de la Junta Directiva de la Asociación de Jóvenes Abogados de las Islas Baleares (AJAIB) y socio de la Asociación Internacional de Abogados Laboralistas.",
+ "Idiomas: castellano, catalán, inglés, francés e italiano."
+ ]
+ },
+ {
+ "name": "David Roa Ruiz",
+ "role": "Abogado",
+ "bio": [
+ "Licenciado en Derecho por la Universidad San Pablo CEU de Madrid. Completa su formación con Máster en Derecho y Gestión Deportiva organizado por la Universidad Rey Juan Carlos de Madrid (España), en colaboración con la Real Federación Española de Fútbol (RFEF), el Centro Internacional de Estudios del Deporte (CIES) y aprobado por la Fédération Internationale de Football Association (FIFA).",
+ "Especialista en Derecho Urbanístico y Ordenación Del Territorio por la Universidad de las Islas Baleares (UIB).",
+ "Se incorpora a Roa Ruiz Abogados tras una experiencia en la Asesoría Jurídica de la Liga de Fútbol Profesional (LFP).",
+ "Idiomas: castellano, catalán e inglés."
+ ]
+ },
+ {
+ "name": "Sonia Ruiz Hombrebueno",
+ "role": "Mediadora",
+ "bio": [
+ "Titulada en Mediación Civil y Mediación Mercantil por la Universidad San Pablo CEU de Madrid. Completa sus formación con el Máster en Mediación Familiar, Civil y Mercantil de la UNED.",
+ "Se incorpora a Roa Ruiz Abogados en el año 2015 dirigiendo el departamento de mediación.",
+ "Miembro del Instituto de Mediación de las Islas Baleares y de la Asociación para el Desarrollo de la Mediación en las Islas Baleares.",
+ "Idiomas: castellano y catalán"
+ ]
+ }
+ ],
+ "teamTitle": "Profesionales",
+ "homeAreas": [
+ {
+ "title": "Derecho Inmobiliario y Urbanismo",
+ "icon": "Derecho-Inmobiliario-e1522044152581.png"
+ },
+ {
+ "title": "Mediación",
+ "icon": "icon-4.png"
+ },
+ {
+ "title": "Derecho Civil",
+ "icon": "derechocivil-web2.png"
+ },
+ {
+ "title": "Derecho Laboral",
+ "icon": "Derecho-Laboral.png"
+ },
+ {
+ "title": "Derecho Bancario",
+ "icon": "Derecho-Bancario-e1522044232342.png"
+ },
+ {
+ "title": "Derecho Mercantil",
+ "icon": "icon-2.png"
+ }
+ ],
+ "homeHeadings": [
+ "Áreas de práctica",
+ "La Firma",
+ "Últimas noticias"
+ ],
+ "firma": [
+ "Somos una firma de abogados fundada en 1983 por el abogado Ignacio Roa Nonide en la isla de Ibiza. Desde nuestros inicios hemos apostado por un asesoramiento especializado y de calidad ofreciendo a nuestros clientes un trato cercano y un servicio personalizado.",
+ "Más de 30 años de experiencia han hecho que nos consolidemos como uno de los despachos de referencia en la isla de Ibiza a la que se suma nuestra capacidad de adaptación a los distintos cambios del momento respetando siempre una línea de continuidad en cuanto a valores y principios."
+ ]
+ },
+ "en": {
+ "areas": [
+ {
+ "title": "Real Estate Law & Urban Planning",
+ "icon": "Derecho-Inmobiliario-e1522044152581.png",
+ "lines": [
+ "Buying and selling of real estate and real estate companies.",
+ "Urban and rustic leases.",
+ "Horizontal property.",
+ "Urban management and discipline.",
+ "Licenses."
+ ]
+ },
+ {
+ "title": "Civil Law",
+ "icon": "derechocivil-web2.png",
+ "lines": [
+ "Wills and inheritances.",
+ "Debt claim.",
+ "Obligations and contracts.",
+ "Balearic Foral Law."
+ ]
+ },
+ {
+ "title": "Labor Law",
+ "icon": "Derecho-Laboral.png",
+ "lines": [
+ "Claims for dismissal.",
+ "Claims for quantity.",
+ "Drafting of dismissal letters, sanctions, etc.",
+ "Challenge of resolutions of social security, labor inspection, etc."
+ ]
+ },
+ {
+ "title": "Commercial Law",
+ "icon": "icon-2.png",
+ "lines": [
+ "Constitution of mercantile companies.",
+ "Buying and selling of shares and participations.",
+ "Convocation and attendance at Member Meetings."
+ ]
+ },
+ {
+ "title": "Banking Law",
+ "icon": "Derecho-Bancario-e1522044232342.png",
+ "lines": [
+ "Floor clause.",
+ "IRPH.",
+ "Multicurrency.",
+ "Mortgage formalization expenses."
+ ]
+ },
+ {
+ "title": "Civil and Commercial Mediation",
+ "icon": "icon-4.png",
+ "lines": [
+ "Alternative way of conflict resolution where, with the intervention of a neutral and impartial professional who facilitates dialogue between the parties, they adopt their own agreements allowing the subsequent maintenance of relationships and final control over their conflict."
+ ]
+ }
+ ],
+ "areasTitle": "Practice Areas",
+ "team": [
+ {
+ "name": "Ignacio Roa Nonide",
+ "role": "Partner Director. Lawyer",
+ "bio": [
+ "Law degree from the Complutense University of Madrid. He completes his training with professional experience as legal advisor to the PIMEEF and legal director of the “Hullera Vasco-Leonesa” Mining Company.",
+ "He founded Roa Ruiz Abogados in Ibiza in 1983.",
+ "He develops his professional practice in the field of advice on Civil Law, Real Estate Law, Commercial Law and Labor Law.",
+ "Languages: Spanish and Catalan."
+ ]
+ },
+ {
+ "name": "Ignacio Roa Ruiz",
+ "role": "LAWYER",
+ "bio": [
+ "Law degree from the San Pablo CEU University of Madrid. He completed his training with his Own Degree in Community Legal Law and a Diploma of High European Studies from the Sorbonne University in Paris. Master in Real Estate Law from the Higher Institute of Law and Business (ISDE).",
+ "He joined Roa Ruiz Abogados after an experience in the Madrid law firms Dutilh Abogados and Arinsa.",
+ "Member of the Board of Directors of the Association of Young Lawyers of the Balearic Islands (AJAIB) and member of the International Association of Labor Lawyers.",
+ "Languages: Spanish, Catalan, English, French and Italian."
+ ]
+ },
+ {
+ "name": "David Roa Ruiz",
+ "role": "LAWYER",
+ "bio": [
+ "Law degree from the San Pablo CEU University of Madrid. He completed his training with a Master in Sports Law and Management organized by the Rey Juan Carlos University of Madrid (Spain), in collaboration with the Royal Spanish Football Federation (RFEF), the International Center for Sports Studies (CIES) and approved by the Fédération Internationale de Football Association (FIFA).",
+ "Specialist in Urban Law and Spatial Planning from the University of the Balearic Islands (UIB).",
+ "He joined Roa Ruiz Abogados after an experience in the Legal Department of the Professional Football League (LFP).",
+ "Languages: Spanish, Catalan and English."
+ ]
+ },
+ {
+ "name": "Sonia Ruiz Hombrebueno",
+ "role": "Mediator",
+ "bio": [
+ "Graduated in Civil Mediation and Commercial Mediation from the San Pablo CEU University of Madrid. He completes his training with the Master in Family, Civil and Commercial Mediation from UNED.",
+ "She joined Roa Ruiz Abogados in 2015, directing the mediation department.",
+ "Member of the Institute of Mediation of the Balearic Islands and of the Association for the Development of Mediation in the Balearic Islands.",
+ "Languages: Spanish and Catalan"
+ ]
+ }
+ ],
+ "teamTitle": "Professionals",
+ "homeAreas": [
+ {
+ "title": "Real Estate Law & Urban Planning",
+ "icon": "Derecho-Inmobiliario-e1522044152581.png"
+ },
+ {
+ "title": "Mediation",
+ "icon": "icon-4.png"
+ },
+ {
+ "title": "Civil Law",
+ "icon": "derechocivil-web2.png"
+ },
+ {
+ "title": "Labor Law",
+ "icon": "Derecho-Laboral.png"
+ },
+ {
+ "title": "Banking Law",
+ "icon": "Derecho-Bancario-e1522044232342.png"
+ },
+ {
+ "title": "Commercial Law",
+ "icon": "icon-2.png"
+ }
+ ],
+ "homeHeadings": [
+ "Practice Areas",
+ "The Law Firm",
+ "Latest News"
+ ],
+ "firma": [
+ "We are a law firm founded in 1983 by the lawyer Ignacio Roa Nonide on the island of Ibiza. Since our beginnings we have opted for specialized and quality advice, offering our clients a close treatment and personalized service.",
+ "More than 30 years of experience have made us consolidate as one of the leading law firms on the island of Ibiza, to which is added our ability to adapt to the different changes of the moment, always respecting a line of continuity in terms of values and principles."
+ ]
+ }
+}

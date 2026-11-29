@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/site/logo.png';
+import { localePath, t, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  switchPath?: string;
+}
+const { lang, path, switchPath = path } = Astro.props;
+const ui = t(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
+const nav = [
+  { label: ui.home, path: '/' },
+  { label: ui.firm, path: '/la-firma/' },
+  { label: ui.professionals, path: '/profesionales/' },
+  { label: ui.areas, path: '/areas-de-practica/' },
+  { label: ui.blog, path: '/blog/noticias/' },
+  { label: ui.contact, path: '/contacto/' },
+];
+const isActive = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+---
+
+<header class="relative z-30 bg-white">
+  <div class="border-b border-line">
+    <div class="limit-wrapper flex h-[35px] items-center justify-between text-[11px] text-[#cbc9c9]">
+      <div>
+        {ui.callUs} <a href="tel:+34971300162" class="text-gold-light"><strong class="font-normal">971 30 01 62</strong></a>
+      </div>
+      <div class="flex items-center gap-3 text-base">
+        <a href="https://www.facebook.com/roaruizabogados" target="_blank" rel="noopener" aria-label="Facebook" class="text-[#d8d8d8] hover:text-gold-light"><Icon name="facebook" /></a>
+        <a href="https://www.linkedin.com/company/roa-ruiz-abogados" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-[#d8d8d8] hover:text-gold-light"><Icon name="linkedin" /></a>
+        <button type="button" data-search-open aria-label={ui.searchLabel} class="cursor-pointer text-[#d8d8d8] hover:text-gold-light"><Icon name="search" /></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative flex h-[153px] items-center justify-center">
+    <button type="button" id="menu-trigger" aria-label={ui.openMenu} aria-controls="mobile-nav" aria-expanded="false" class="absolute left-5 top-1/2 hidden size-[35px] -translate-y-1/2 cursor-pointer text-[35px] leading-[0.9] text-gold-light max-lg:block">
+      <Icon name="menu" />
+    </button>
+    <a href={localePath(lang, '/')} title={ui.siteName} class="block">
+      <Image src={logo} alt={ui.siteName} height={150} class="h-[150px] w-auto" loading="eager" />
+    </a>
+  </div>
+
+  <div class="border-y border-line max-lg:hidden">
+    <nav aria-label="Principal" class="limit-wrapper">
+      <a href="#main" class="sr-only focus:not-sr-only">{ui.skip}</a>
+      <ul class="m-0 flex list-none items-center justify-center px-0 py-[3px]">
+        {nav.map((item) => (
+          <li class="px-1 py-[13px]">
+            <a
+              href={localePath(lang, item.path)}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+              class:list={['inline-block px-[8.4px] py-[4.2px] font-serif text-[14px] leading-4', isActive(item.path) ? 'text-gold' : 'text-[#2c2c2c] hover:text-gold']}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="px-1 py-[13px]">
+          <a href={localePath(other, switchPath)} hreflang={other} lang={other} title={ui.switchTo} aria-label={ui.switchTo} class="inline-block px-[8.4px] py-[4.2px]">
+            {other === 'en' ? (
+              <svg width="18" height="12" viewBox="0 0 60 40" class="inline-block align-middle" aria-hidden="true">
+                <rect width="60" height="40" fill="#012169" />
+                <path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8" />
+                <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3" />
+                <path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13" />
+                <path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8" />
+              </svg>
+            ) : (
+              <svg width="18" height="12" viewBox="0 0 60 40" class="inline-block align-middle" aria-hidden="true">
+                <rect width="60" height="40" fill="#AA151B" />
+                <rect y="10" width="60" height="20" fill="#F1BF00" />
+              </svg>
+            )}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Menú lateral (móvil) -->
+  <div id="mobile-nav-backdrop" class="fixed inset-0 z-[100] hidden bg-black/40"></div>
+  <nav id="mobile-nav" aria-label="Principal" class="fixed top-0 bottom-0 left-0 z-[110] w-[270px] -translate-x-full overflow-y-auto bg-line transition-transform duration-300 lg:hidden">
+    <ul class="m-0 list-none p-0">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={localePath(lang, item.path)}
+            class:list={['block px-5 py-[10px] font-serif text-[14px] leading-[30px] shadow-[inset_0_-1px_rgba(255,255,255,0.2)]', isActive(item.path) ? 'text-gold' : 'text-[#2c2c2c]']}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={localePath(other, switchPath)} hreflang={other} class="block px-5 py-[10px] font-serif text-[14px] leading-[30px] text-[#2c2c2c]">{ui.switchTo}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const trigger = document.getElementById('menu-trigger');
+  const drawer = document.getElementById('mobile-nav');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+  const setOpen = (open: boolean) => {
+    drawer?.classList.toggle('-translate-x-full', !open);
+    backdrop?.classList.toggle('hidden', !open);
+    trigger?.setAttribute('aria-expanded', String(open));
+  };
+  trigger?.addEventListener('click', () => setOpen(drawer?.classList.contains('-translate-x-full') ?? true));
+  backdrop?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+</script>

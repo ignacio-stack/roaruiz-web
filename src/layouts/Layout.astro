@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchOverlay from '../components/SearchOverlay.astro';
+import { localePath, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: Lang;
+  /** Ruta sin prefijo de idioma, p. ej. '/la-firma/' */
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  noindex?: boolean;
+  /** Si es false no se ofrece el equivalente en el otro idioma (p. ej. 404). */
+  alternates?: boolean;
+  /** Ruta equivalente en el otro idioma (por defecto, la misma). */
+  switchPath?: string;
+}
+const { title, description, lang, path, image, type = 'website', published, noindex = false, alternates = true, switchPath = path } = Astro.props;
+const ui = t(lang);
+const site = Astro.site!.origin;
+const url = site + localePath(lang, path);
+const ogImage = new URL(image ?? '/wp-content/uploads/2016/05/cropped-favicon-270x270.png', site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: `${site}/`,
+      name: ui.siteName,
+      inLanguage: lang,
+    },
+    {
+      '@type': 'LegalService',
+      '@id': `${site}/#organization`,
+      name: 'Roa Ruiz Abogados',
+      url: `${site}/`,
+      telephone: '+34971300162',
+      foundingDate: '1983',
+      logo: `${site}/wp-content/uploads/2016/05/negro-y-crema-peque300.png`,
+      image: ogImage,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Calle Aragón 67, 4º, 2ª y 3ª',
+        postalCode: '07800',
+        addressLocality: 'Ibiza',
+        addressRegion: 'Islas Baleares',
+        addressCountry: 'ES',
+      },
+      sameAs: ['https://www.facebook.com/roaruizabogados', 'https://www.linkedin.com/company/roa-ruiz-abogados'],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={ui.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="canonical" href={url} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="es" href={site + localePath('es', path)} />
+          <link rel="alternate" hreflang="en" href={site + localePath('en', path)} />
+          <link rel="alternate" hreflang="x-default" href={site + localePath('es', path)} />
+        </>
+      )
+    }
+    <link rel="alternate" type="application/rss+xml" title={`${ui.siteName} » Feed`} href={`${site}${localePath('es', '/feed/')}`} />
+
+    <meta property="og:locale" content={ui.locale} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:image" content={ogImage} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/wp-content/uploads/2016/05/cropped-favicon-1-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/wp-content/uploads/2016/05/cropped-favicon-1-192x192.png" />
+    <link rel="apple-touch-icon" href="/wp-content/uploads/2016/05/cropped-favicon-1-180x180.png" />
+    <meta name="google-site-verification" content="cGuE2-kY11dEhRWpUCzakfeAU9rqtxukn4qskz5EU20" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header lang={lang} path={path} switchPath={switchPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <SearchOverlay lang={lang} />
+  </body>
+</html>

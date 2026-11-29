@@ -1,0 +1,28 @@
+---
+// Glifos de las fuentes de iconos originales del tema (subconjunto), por punto de código decimal.
+const glyphs = {
+  facebook: [58155, 'icomoon'],
+  twitter: [58159, 'icomoon'],
+  pinterest: [58216, 'icomoon'],
+  linkedin: [58904, 'theme'],
+  search: [57645, 'icomoon'],
+  author: [57398, 'theme'],
+  category: [57451, 'icomoon'],
+  tags: [57461, 'icomoon'],
+  prev: [58887, 'theme'],
+  next: [58886, 'theme'],
+  all: [57509, 'theme'],
+  menu: [57801, 'icomoon'],
+  top: [58023, 'icomoon'],
+  searchSubmit: [58889, 'theme'],
+} as const;
+type Name = keyof typeof glyphs;
+interface Props {
+  name: Name;
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+const [cp, font] = glyphs[name];
+---
+
+<span class:list={['icon', font === 'theme' && 'theme', className]} aria-hidden="true" set:html={`&#${cp};`} />

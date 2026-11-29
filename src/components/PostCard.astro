@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { categoryName, postImage, tagName, type Post } from '../lib/content';
+import { formatDate, localePath, t, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+  /** Anchos de imagen que se generan (px) */
+  width?: number;
+  /** Proporción de la imagen: 'wide' = 3:2, 'card' = 262:201 */
+  ratio?: 'wide' | 'card';
+  showTags?: boolean;
+}
+const { post, lang, width = 360, ratio = 'card', showTags = true } = Astro.props;
+const ui = t(lang);
+const img = postImage(post.data.image);
+const href = localePath(lang, `/${post.id}/`);
+---
+
+<article class="post-card">
+  <a href={href} title={post.data.title} class="relative block overflow-hidden" style={`aspect-ratio:${ratio === 'wide' ? '3/2' : '262/201'}`}>
+    {img ? <Image src={img} alt={post.data.imageAlt} width={width} height={Math.round(width / (ratio === 'wide' ? 1.5 : 262 / 201))} widths={[262, 360, 555, 720]} sizes="(min-width: 1140px) 262px, (min-width: 848px) 360px, 100vw" class="size-full object-cover" loading="lazy" /> : <ImagePlaceholder />}
+  </a>
+  <div class="pt-3">
+    <div class="meta-small">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+    </div>
+    <h3 class="mt-[6px] mb-0 font-serif text-[18px] leading-[25.2px] font-normal">
+      <a href={href} class="text-gold hover:text-gold-light">{post.data.title}</a>
+    </h3>
+    <div class="sep-sm mt-[8px]"></div>
+    {post.data.excerpt && <p class="my-[10px] max-w-[88%] text-[13px] leading-5">{post.data.excerpt}</p>}
+    <div class="meta-small space-y-[2px]">
+      <div class="flex items-center gap-[6px]"><Icon name="author" class="text-[12px]" /><a href={localePath(lang, '/author/roaruiz/')}>Roaruiz</a></div>
+      <div>
+        {ui.postedIn}{' '}
+        {post.data.categories.map((c, i) => (
+          <>{i > 0 && ', '}<a href={localePath(lang, `/category/${c}/`)}>{categoryName(c, lang)}</a></>
+        ))}
+      </div>
+      {
+        showTags && post.data.tags.length > 0 && (
+          <div>
+            {ui.tags.toUpperCase()}{' '}
+            {post.data.tags.map((tg, i) => (
+              <>{i > 0 && ', '}<a href={localePath(lang, `/tag/${tg}/`)}>{tagName(tg, lang)}</a></>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>

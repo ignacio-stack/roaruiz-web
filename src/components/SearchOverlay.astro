@@ -1,0 +1,94 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<div
+  id="search-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label={ui.searchLabel}
+  data-index={lang === 'es' ? '/search.json' : '/en/search.json'}
+  data-empty={ui.noResults}
+  class="fixed inset-0 z-[1000] hidden items-start justify-center overflow-y-auto bg-[rgba(74,79,85,0.96)] px-5 pt-[20vh]"
+>
+  <button type="button" id="search-close" aria-label="Cerrar" class="absolute top-5 right-6 cursor-pointer text-[40px] leading-none text-white">×</button>
+  <div class="w-full max-w-[550px]">
+    <form id="search-form" role="search" class="flex items-end border-b border-white">
+      <input id="search-input" type="text" required placeholder={ui.search} autocomplete="off" class="h-[60px] min-w-0 flex-1 border-0 bg-transparent text-[30px] text-white outline-none placeholder:text-white/80" />
+      <button type="submit" aria-label={ui.searchLabel} class="size-[60px] cursor-pointer text-[50px] text-white"><Icon name="searchSubmit" /></button>
+    </form>
+    <ul id="search-results" class="m-0 mt-6 list-none p-0 text-left"></ul>
+  </div>
+</div>
+
+<script>
+  type Item = { title: string; url: string; excerpt: string; text: string };
+  const overlay = document.getElementById('search-overlay') as HTMLElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const results = document.getElementById('search-results') as HTMLElement;
+  let index: Item[] | null = null;
+
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  async function load() {
+    if (index) return index;
+    const res = await fetch(overlay.dataset.index!);
+    index = await res.json();
+    return index!;
+  }
+  function open() {
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    input.focus();
+    load();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  async function run() {
+    const terms = fold(input.value).split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+    if (!terms.length) return;
+    const data = await load();
+    const hits = data.filter((d) => terms.every((t) => d.text.includes(t))).slice(0, 10);
+    if (!hits.length) {
+      const li = document.createElement('li');
+      li.className = 'text-white/80';
+      li.textContent = overlay.dataset.empty ?? '';
+      results.append(li);
+      return;
+    }
+    for (const h of hits) {
+      const li = document.createElement('li');
+      li.className = 'mb-4';
+      const a = document.createElement('a');
+      a.href = h.url;
+      a.textContent = h.title;
+      a.className = 'font-serif text-[16px] text-gold-light hover:text-white';
+      const p = document.createElement('p');
+      p.textContent = h.excerpt;
+      p.className = 'm-0 text-[12px] text-white/80';
+      li.append(a, p);
+      results.append(li);
+    }
+  }
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+  document.getElementById('search-close')?.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  overlay.addEventListener('click', (e) => e.target === overlay && close());
+  input.addEventListener('input', run);
+  document.getElementById('search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    run();
+  });
+</script>

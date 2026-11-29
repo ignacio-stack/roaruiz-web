@@ -1,0 +1,21 @@
+---
+import AuthorArchive from '../../../../../components/AuthorArchive.astro';
+import { getPosts } from '../../../../../lib/content';
+import { AUTHOR_PER_PAGE as PER_PAGE } from '../../../../../lib/pagination';
+import { langs, defaultLang, type Lang } from '../../../../../lib/i18n';
+
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const pages = Math.ceil(posts.length / PER_PAGE);
+  return langs.flatMap((lang) =>
+    Array.from({ length: pages - 1 }, (_, i) => i + 2).map((page) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, page: String(page) },
+      props: { lang, page, pages, posts: posts.slice((page - 1) * PER_PAGE, page * PER_PAGE) },
+    })),
+  );
+}
+const { lang, page, pages, posts } = Astro.props as { lang: Lang; page: number; pages: number; posts: Awaited<ReturnType<typeof getPosts>> };
+---
+
+<AuthorArchive lang={lang} posts={posts} page={page} pages={pages} />

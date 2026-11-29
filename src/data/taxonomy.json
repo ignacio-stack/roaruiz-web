@@ -1,0 +1,120 @@
+{
+  "categories": {
+    "abogados": {
+      "es": "Abogados",
+      "en": "Abogados"
+    },
+    "alquiler-de-vivienda": {
+      "es": "Alquiler de vivienda",
+      "en": "Alquiler de vivienda"
+    },
+    "arrendamientos-urbanos": {
+      "es": "Arrendamientos Urbanos",
+      "en": "Arrendamientos Urbanos"
+    },
+    "clausulas-suelo": {
+      "es": "Cláusulas Suelo",
+      "en": "Cláusulas Suelo"
+    },
+    "derecho-bancario": {
+      "es": "Derecho Bancario",
+      "en": "Banking Law"
+    },
+    "derecho-civil": {
+      "es": "Derecho civil",
+      "en": "Derecho civil"
+    },
+    "derecho-de-familia": {
+      "es": "Derecho de Familia",
+      "en": "Derecho de Familia"
+    },
+    "derecho-laboral": {
+      "es": "Derecho Laboral",
+      "en": "Labor Law"
+    },
+    "despido": {
+      "es": "Despido",
+      "en": "Despido"
+    },
+    "ibiza": {
+      "es": "Ibiza"
+    },
+    "indemnizacion": {
+      "es": "indemnización",
+      "en": "indemnización"
+    },
+    "multidivisas": {
+      "es": "Multidivisas",
+      "en": "Multidivisas"
+    },
+    "sin-categorizar": {
+      "es": "Sin categorizar",
+      "en": "Sin categorizar"
+    },
+    "uncategorized": {
+      "en": "Uncategorized"
+    }
+  },
+  "tags": {
+    "carta-de-despido": {
+      "es": "Carta de despido",
+      "en": "Carta de despido"
+    },
+    "clausulas-suelo": {
+      "es": "Cláusulas suelo",
+      "en": "Cláusulas suelo"
+    },
+    "clausulas-suelo-ibiza": {
+      "es": "Cláusulas suelo Ibiza",
+      "en": "Cláusulas suelo Ibiza"
+    },
+    "derecho-bancario": {
+      "es": "derecho bancario",
+      "en": "derecho bancario"
+    },
+    "descanso-entre-jornadas": {
+      "es": "descanso entre jornadas",
+      "en": "descanso entre jornadas"
+    },
+    "descansos": {
+      "es": "descansos",
+      "en": "descansos"
+    },
+    "despido": {
+      "es": "despido",
+      "en": "despido"
+    },
+    "despido-disciplinario": {
+      "es": "despido disciplinario",
+      "en": "despido disciplinario"
+    },
+    "despido-improcedente": {
+      "es": "despido improcedente",
+      "en": "despido improcedente"
+    },
+    "ibiza": {
+      "es": "Ibiza",
+      "en": "Ibiza"
+    },
+    "indemnizacion": {
+      "es": "indemnización",
+      "en": "indemnización"
+    },
+    "jornada-laboral": {
+      "es": "Jornada laboral",
+      "en": "Jornada laboral"
+    },
+    "laboral": {
+      "es": "laboral",
+      "en": "laboral"
+    },
+    "tiempo-de-trabajo": {
+      "es": "tiempo de trabajo",
+      "en": "tiempo de trabajo"
+    },
+    "trabajadores": {
+      "es": "trabajadores",
+      "en": "trabajadores"
+    }
+  }
+}
