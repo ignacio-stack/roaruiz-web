@@ -11,6 +11,14 @@ const ui = t(lang);
 ---
 
 <Layout title={`${ui.notFoundTitle} - ${ui.siteName}`} lang={lang} path="/404/" switchPath="/" noindex alternates={false}>
+  {
+    /* Netlify sirve /en/404/ para rutas /en/* (ver deploy/routes.mjs). Vercel no puede: siempre sirve /404.html. */
+    lang === 'es' && (
+      <script is:inline slot="head">
+        if (location.pathname.startsWith('/en/')) location.replace('/en/404/');
+      </script>
+    )
+  }
   <PageHeader title={ui.notFoundTitle} />
   <div class="limit-wrapper pb-[80px] text-center">
     <p>{ui.notFoundText}</p>

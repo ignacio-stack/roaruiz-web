@@ -15,7 +15,8 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # genera dist/
 npm run preview   # sirve dist/ en local
-npm run check     # comprobación de tipos (astro check)
+npm run check     # tipos (astro check) + vercel.json al día
+npm run deploy:config  # regenera vercel.json desde deploy/routes.mjs
 ```
 
 ## Estructura
@@ -32,7 +33,8 @@ src/
   assets/fonts/             Subconjunto de las fuentes de iconos originales del tema
   pages/[...lang]/          Rutas: cada archivo genera la versión es y la versión /en/
 public/wp-content/uploads/  Imágenes con su URL original de WordPress (enlaces externos siguen vivos)
-netlify.toml                Build, redirecciones 301 de URLs antiguas y cabeceras
+deploy/routes.mjs           Redirecciones, reescrituras y cabeceras (Netlify y Vercel)
+netlify.toml / vercel.json  Configuración de cada plataforma (vercel.json se genera)
 ```
 
 ### Añadir una entrada
@@ -60,13 +62,22 @@ Una categoría o etiqueta nueva se declara en `src/data/taxonomy.json` (nombre e
 La portada muestra un slider si existen `src/assets/site/slider-1.jpg`, `slider-2.jpg`… (también `.png`/`.webp`).
 Las dos imágenes originales no estaban archivadas en Wayback Machine, así que de momento no hay slider.
 
-## Despliegue en Netlify
+## Despliegue (Netlify o Vercel)
 
-1. Nuevo sitio desde este repositorio. Netlify lee `netlify.toml` (build `npm run build`, publica `dist`, Node 22).
-2. Asigna el dominio `roaruiz.com` y marca `roaruiz.com` como dominio principal (Netlify redirige `www`).
-3. Activa HTTPS (Let's Encrypt, automático).
+Las dos plataformas funcionan con las mismas reglas. Las redirecciones, reescrituras y cabeceras se definen **solo** en
+`deploy/routes.mjs`:
 
-`netlify.toml` conserva las URLs del WordPress: permalinks antiguos (`/2016/05/slug/` → `/slug/`), `/feed/`,
+- **Netlify**: el build genera `dist/_redirects` y `dist/_headers`. `netlify.toml` solo contiene el build (`npm run build`, `dist`, Node 22).
+- **Vercel**: usa `vercel.json`, que se genera a partir del mismo archivo. Si cambias `deploy/routes.mjs`, ejecuta `npm run deploy:config` y commitea `vercel.json`
+  (`npm run check` avisa si se ha quedado desfasado). En Vercel, configura Node 22 o 24 en el proyecto.
+
+Pasos para cualquiera de las dos:
+
+1. Nuevo sitio o proyecto desde este repositorio (la configuración de build se detecta sola).
+2. Asigna el dominio `roaruiz.com` como principal y redirige `www` a él.
+3. HTTPS automático.
+
+Las reglas conservan las URLs del WordPress: permalinks antiguos (`/2016/05/slug/` → `/slug/`), `/feed/`,
 feeds por categoría, fichas de profesionales de demostración (→ `/profesionales/`) y 404 en español / inglés.
 
 ## Notas sobre lo recuperado

@@ -10,7 +10,7 @@ y las URLs del sitio original**: no rediseñes, no renombres rutas y no "moderni
 
 - Stack: **Astro 7** (salida estática) + **Tailwind CSS 4** (vía `@tailwindcss/vite`) + `@astrojs/sitemap`.
 - Sin framework de UI (ni React ni Vue), sin backend, sin base de datos. El poco JS que hay va en `<script>` dentro de los componentes `.astro`.
-- Despliegue: **Netlify** (`netlify.toml`).
+- Despliegue: **Netlify o Vercel**, ambos soportados con las mismas reglas (ver «Despliegue»).
 - El idioma del proyecto es el **español**: textos, comentarios de código y mensajes de commit.
 
 ## Entorno y comandos
@@ -25,7 +25,8 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # genera dist/
 npm run preview   # sirve dist/
-npm run check     # astro check (tipos), tiene que dar 0 errores y 0 avisos
+npm run check     # astro check (tipos) + comprueba que vercel.json esté al día; tiene que pasar sin errores ni avisos
+npm run deploy:config  # regenera vercel.json desde deploy/routes.mjs
 ```
 
 No hay tests. **Comprobación mínima antes de dar algo por terminado:** que `npm run check` y `npm run build` terminen
@@ -57,7 +58,12 @@ src/
   assets/site/              Logos, iconos de áreas, cabeceras de página, slider-N.*
   assets/fonts/             Subconjunto de las fuentes de iconos del tema original (icomoon, theme)
 public/wp-content/uploads/  Imágenes con su URL original de WordPress. NO moverlas ni renombrarlas: hay enlaces externos que apuntan a ellas
-netlify.toml                Build, redirecciones 301 de URLs antiguas de WP y cabeceras
+deploy/routes.mjs           ÚNICA fuente de redirecciones, reescrituras, 404 y cabeceras (Netlify y Vercel)
+deploy/generate.mjs         Traduce routes.mjs a _redirects/_headers (Netlify) y vercel.json
+deploy/integration.mjs      Integración Astro: escribe dist/_redirects y dist/_headers al compilar
+scripts/deploy-config.mjs   Regenera (o con --check, verifica) vercel.json
+netlify.toml                Solo build y versión de Node
+vercel.json                 GENERADO: no editar a mano
 ```
 
 ## Convenciones importantes
@@ -77,7 +83,7 @@ netlify.toml                Build, redirecciones 301 de URLs antiguas de WP y ca
 - Categorías y etiquetas son slugs que deben existir en `src/data/taxonomy.json` (con nombre `es` y `en`).
 - `image` es un nombre de archivo de `src/assets/posts/`. Si no existe, se muestra un marcador con la «R» del logo (`ImagePlaceholder`).
   Faltan muchas imágenes originales; **no inventes ni descargues imágenes de sustitución** sin que te lo pidan.
-- No cambies el slug (nombre de archivo) de una entrada publicada. Si es imprescindible, añade la redirección 301 en `netlify.toml` (versión es y en).
+- No cambies el slug (nombre de archivo) de una entrada publicada. Si es imprescindible, añade la redirección 301 en `deploy/routes.mjs` (con `withEn()` para la versión en inglés) y ejecuta `npm run deploy:config`.
 - Slider de portada: se activa solo si existen `src/assets/site/slider-1.jpg`, `slider-2.jpg`… (también `.png`/`.webp`). Ahora mismo no hay ninguna.
 
 ### Estilos
@@ -91,10 +97,18 @@ netlify.toml                Build, redirecciones 301 de URLs antiguas de WP y ca
 - Para imágenes de `src/assets/` usa `<Image>` / `getImage` de `astro:assets`.
 - `public/wp-content/uploads/` es solo para conservar URLs heredadas (favicons, logos y miniaturas antiguas).
 
-### Netlify (`netlify.toml`)
-- Contiene redirecciones que conservan el SEO del WordPress: permalinks `/AAAA/MM/slug/`, feeds, slugs que cambiaron,
-  fichas de profesionales de demostración y 404 en inglés para `/en/*`. **El orden importa**: la regla genérica `/en/*` → 404 va la última.
-- Cabeceras de seguridad y caché inmutable para `/_astro/*`.
+## Despliegue (Netlify y Vercel)
+
+- **Las redirecciones y cabeceras se editan SOLO en `deploy/routes.mjs`.** Nunca en `netlify.toml`, `vercel.json` ni `public/_redirects`.
+  Después de cambiarlas, ejecuta `npm run deploy:config` y commitea el `vercel.json` regenerado (`npm run check` falla si no está al día).
+- Netlify: el build genera `dist/_redirects` y `dist/_headers` (salvo si `VERCEL` está definido).
+- Vercel: lee `vercel.json` (`trailingSlash: true`, redirecciones con `statusCode: 301` explícito, porque `permanent` daría 308).
+- Las reglas conservan el SEO del WordPress: permalinks `/AAAA/MM/slug/`, feeds, slugs que cambiaron, fichas de profesionales de
+  demostración y 404 en inglés para `/en/*`. **El orden importa**: gana la primera regla que coincide.
+- Diferencias entre plataformas que hay que tener en cuenta:
+  - Netlify solo aplica una redirección si la ruta no existe como archivo, mientras que Vercel la aplica siempre. No redirijas una ruta que exista en `dist/`.
+  - Vercel no permite responder 404 con otra página: `notFound` solo se aplica en Netlify. En Vercel, la 404 en español
+    (`components/NotFound.astro`) manda a `/en/404/` con un script las rutas que empiezan por `/en/`.
 
 ## Privacidad y aspectos legales
 
